@@ -4,7 +4,7 @@ import json
 from abc import ABC, abstractmethod
 from typing import List, Dict, Optional
 import time
-
+from transformers import pipeline
 
 class BaseScraper(ABC):
     """
@@ -25,6 +25,11 @@ class BaseScraper(ABC):
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         }
+
+        self.sentiment_analyzer = pipeline(
+            "sentiment-analysis",
+            model="blanchefort/rubert-base-cased-sentiment"
+            )
 
     def get_page(self, url: str, params: Optional[Dict] = None) -> Optional[requests.Response]:
         """
@@ -187,3 +192,15 @@ class BaseScraper(ABC):
             self.save_to_json(data, output_file)
 
         return data
+
+    def sentiment(self, text):
+        result = self.sentiment_analyzer(text)[0]
+        
+        label_map = {
+            "POSITIVE": "🟢 Положительная",
+            "NEGATIVE": "🔴 Отрицательная",
+            "NEUTRAL": "⚪ Нейтральная"
+        }
+
+        sentiment1 = label_map.get(result["label"], result["label"])
+        return sentiment1

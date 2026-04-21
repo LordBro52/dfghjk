@@ -48,6 +48,8 @@ class HabrScraper(BaseScraper):
                 date = date_element["datetime"] if date_element else ""
                 gl = self.artical_screp(full_url)
 
+                hf = self.sentiment(gl[:512])
+
                 articles.append({
                     "источник": "Habr",
                     "заголовок": title,
@@ -55,7 +57,8 @@ class HabrScraper(BaseScraper):
                     "автор": author,
                     "рейтинг": rating,
                     "дата": date,
-                    "текст": gl
+                    "текст": gl,
+                    "тональность": hf
                 })
             except Exception as e:
                 print(f"Ошибка при извлечении статьи: {e}")
