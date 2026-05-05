@@ -63,7 +63,7 @@ class HabrScraper(BaseScraper):
                     "текст": gl,
                     "тональность": hf
                 })
-                self.adapter.insert_article(source="Habr", title=title, url=full_url, author=author, rating=rating, date=date, full_text=gl) 
+                self.adapter.insert_article(source="Habr", title=title, url=full_url, author=author, rating=rating, date=date, full_text=gl, ton=hf) 
             except Exception as e:
                 print(f"Ошибка при извлечении статьи: {e}")
                 continue
