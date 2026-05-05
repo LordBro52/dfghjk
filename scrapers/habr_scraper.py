@@ -1,5 +1,6 @@
 from typing import List, Dict
 from .base_scraper import BaseScraper
+from db.db import AdapterDB
 
 
 class HabrScraper(BaseScraper):
@@ -9,6 +10,8 @@ class HabrScraper(BaseScraper):
 
     def __init__(self):
         super().__init__("https://habr.com")
+        self.adapter = AdapterDB()
+        self.adapter.create_table()
 
     def extract_articles(self, soup) -> List[Dict]:
         """
@@ -60,6 +63,7 @@ class HabrScraper(BaseScraper):
                     "текст": gl,
                     "тональность": hf
                 })
+                self.adapter.insert_article(source="Habr", title=title, url=full_url, author=author, rating=rating, date=date, full_text=gl) 
             except Exception as e:
                 print(f"Ошибка при извлечении статьи: {e}")
                 continue
