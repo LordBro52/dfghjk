@@ -1,2 +1,3 @@
 from .db import AdapterDB
-__all__ = ["AdapterDB"]
+from .LDA import TopicClassifier
+__all__ = ["AdapterDB","TopicClassifier"]

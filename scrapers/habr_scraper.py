@@ -1,6 +1,7 @@
 from typing import List, Dict
 from .base_scraper import BaseScraper
 from db.db import AdapterDB
+from db.LDA import TopicClassifier
 
 
 class HabrScraper(BaseScraper):
@@ -12,6 +13,7 @@ class HabrScraper(BaseScraper):
         super().__init__("https://habr.com")
         self.adapter = AdapterDB()
         self.adapter.create_table()
+        self.classifier = TopicClassifier()
 
     def extract_articles(self, soup) -> List[Dict]:
         """
@@ -52,6 +54,7 @@ class HabrScraper(BaseScraper):
                 gl = self.artical_screp(full_url)
 
                 hf = self.sentiment(gl[:512])
+                tt = "|".join(self.classifier.predict(gl))
 
                 articles.append({
                     "источник": "Habr",
@@ -61,9 +64,10 @@ class HabrScraper(BaseScraper):
                     "рейтинг": rating,
                     "дата": date,
                     "текст": gl,
-                    "тональность": hf
+                    "тональность": hf,
+                    "ключевые_слова": tt
                 })
-                self.adapter.insert_article(source="Habr", title=title, url=full_url, author=author, rating=rating, date=date, full_text=gl, ton=hf) 
+                self.adapter.insert_article(source="Habr", title=title, url=full_url, author=author, rating=rating, date=date, full_text=gl, ton=hf, txt=tt) 
             except Exception as e:
                 print(f"Ошибка при извлечении статьи: {e}")
                 continue

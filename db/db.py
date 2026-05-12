@@ -20,7 +20,8 @@ class AdapterDB():
                        rating INTEGER,
                        date TEXT,
                        full_text TEXT,
-                       ton TEXT
+                       ton TEXT,
+                       txt TEXT
                        )
                        ''')
         connection.commit()
@@ -36,14 +37,15 @@ class AdapterDB():
                        rating,
                        date,
                        full_text,
-                       ton
+                       ton,
+                       txt
                        ):
         connection = sqlite3.connect(self.db)
         cursor = connection.cursor()
-        data  = [title, source, url, author, rating, date, full_text, ton]
+        data  = [title, source, url, author, rating, date, full_text, ton, txt]
         cursor.execute('''
-                       INSERT INTO posts (title, source, url, author, rating, date, full_text, ton)
-                       VALUES (?, ?, ?, ?, ?, ?, ?, ?) 
+                       INSERT INTO posts (title, source, url, author, rating, date, full_text, ton, txt)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) 
                        ''',    
                        data
 
